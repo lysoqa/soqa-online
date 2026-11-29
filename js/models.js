@@ -149,7 +149,9 @@ function makeHumanoid(o) {
   const wpn = pivot(armR, 0, -.95, .1); wpn.rotation.x = Math.PI / 2;
   const glowC = o.glowWeapon;
   const W = o.weapon;
-  if (W === 'sword') { part(wpn, .14, 1.4, .06, glowC ?? 0xd0d8e0, 0, .85, 0, glowC ? MDL.glow : null); part(wpn, .5, .1, .14, 0xe8b23a, 0, .15, 0); part(wpn, .1, .3, .1, 0x4a3020, 0, -.05, 0); }
+  const wm = o.weaponModel && assetModel(o.weaponModel.model, o.weaponModel);
+  if (wm) { wm.position.y = -(o.weaponModel.start || 0); wpn.add(wm); }
+  else if (W === 'sword') { part(wpn, .14, 1.4, .06, glowC ?? 0xd0d8e0, 0, .85, 0, glowC ? MDL.glow : null); part(wpn, .5, .1, .14, 0xe8b23a, 0, .15, 0); part(wpn, .1, .3, .1, 0x4a3020, 0, -.05, 0); }
   if (W === 'axe') { part(wpn, .12, 1.6, .12, 0x5a3a20, 0, .7, 0); part(wpn, .1, .7, .6, glowC ?? 0xb8c0c8, 0, 1.3, .25, glowC ? MDL.glow : null); }
   if (W === 'club') { part(wpn, .2, 1.2, .2, 0x6a4a2a, 0, .6, 0); part(wpn, .4, .5, .4, 0x5a3a1a, 0, 1.3, 0); }
   if (W === 'mace') { part(wpn, .12, 1.1, .12, 0x6a4a2a, 0, .55, 0); part(wpn, .35, .35, .35, glowC ?? 0xe8c060, 0, 1.15, 0, glowC ? MDL.glow : null); }
@@ -173,7 +175,7 @@ function makeHumanoid(o) {
 // Aussehen der Spielerklassen
 function heroLook(cls, female, skin, hair, glow) {
   const base = { female, skin: SKIN[skin] ?? SKIN[0], hair: HAIR[hair] ?? HAIR[0], glowWeapon: glow };
-  if (cls === 'krieger') return { ...base, body: 0xa8afb8, accent: 0xa83030, legs: 0x7a8088, helmet: 0xb8bfc8, plume: 0xd83a3a, pauldron: 0x9098a0, gloves: 0x8a9098, weapon: 'sword', offhand: 'shield', shieldC: 0xa83030, belt: 0x4a3020, beard: true };
+  if (cls === 'krieger') return { ...base, weaponModel: WEAPON_MODELS.krieger, body: 0xa8afb8, accent: 0xa83030, legs: 0x7a8088, helmet: 0xb8bfc8, plume: 0xd83a3a, pauldron: 0x9098a0, gloves: 0x8a9098, weapon: 'sword', offhand: 'shield', shieldC: 0xa83030, belt: 0x4a3020, beard: true };
   if (cls === 'magier') return { ...base, body: 0x3a4ab8, accent: 0xe8c060, robe: true, legs: 0x2a3a98, hat: 0x2a3290, weapon: 'staff', orb: 0x9ae0ff, belt: 0xe8c060, boots: 0x2a2a4a };
   if (cls === 'priester') return { ...base, body: 0xe8e4d8, accent: 0xe8b23a, robe: true, legs: 0xd8d4c8, weapon: 'mace', offhand: 'book', belt: 0xe8b23a, boots: 0x8a7050, cape: 0xe8b23a };
   return { ...base, body: 0x6a4a2a, accent: 0x3a6a2a, legs: 0x5a3e22, hood: female ? null : 0x3a6a2a, weapon: 'bow', belt: 0x3a2414, cape: 0x3a6a2a, gloves: 0x4a3020, beard: true };

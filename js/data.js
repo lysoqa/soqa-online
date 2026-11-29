@@ -1,7 +1,7 @@
 // ============================================================
 // Soqa Online – ALLE Spielwerte stehen hier
 // ============================================================
-const GAME_VERSION = '0.1.0';
+const GAME_VERSION = '0.1.1';
 const SAVE_KEY = 'soqa-online-save';
 const MAX_LEVEL = 20;
 const GCD = 1.2;                 // globale Abklingzeit (Sekunden)
@@ -323,3 +323,10 @@ const sellPrice = (item) => Math.max(1, Math.round((item.lvl || 1) * (1 + (item.
 // Aussehen beim Erstellen
 const SKIN = [0xf0c8a0, 0xd8a878, 0xa87850, 0x6a4a30];
 const HAIR = [0x3a2414, 0x8a5a2a, 0xe8c060, 0xc84a1a, 0x1a1a1a, 0xd8d8d8];
+
+// Eigene 3D-Modelle für Waffen (Dateien in modelle/, einpacken mit: node tools/modelle.js)
+// length = Länge in Weltpixeln, start = wie weit der Griff unter der Hand beginnt,
+// flip = Griff und Spitze tauschen, turn = um die Längsachse drehen (Grad)
+const WEAPON_MODELS = {
+  krieger: { model: 'eisenschwert', length: 1.9, start: .35, flip: false, turn: 0 },
+};

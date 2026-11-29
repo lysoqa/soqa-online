@@ -2,3 +2,5 @@
 /*.png
 /probe/
 .claude/settings.local.json
+/*.glb
+/*.exe

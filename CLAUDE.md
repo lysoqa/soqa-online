@@ -23,6 +23,7 @@ Der Nutzer vibecodet, spricht Deutsch und ist kein Profi. Kurz und verständlich
 - Belohnungen (EP, Gold, Beute, Quest-Fortschritt) rechnet **jeder Spieler selbst** beim `kill`-Ereignis, wenn er in `credit` steht (eigene Beute für jeden).
 - Solo = Host ohne Mitspieler (gleicher Code). `VIEW()` liefert `W` (Host) oder `MIRROR` (Gast).
 - Hintergrund-Takt (Worker in `main.js`): läuft die Logik weiter, wenn das Fenster minimiert ist.
+- **Eigene 3D-Modelle** (vom Nutzer, `.glb`): in `modelle/` legen, dann `node tools/modelle.js` → packt sie als Base64 in `js/assets.js` (wegen `file://` im Launcher kein Nachladen). `js/glb.js` liest sie (`parseGLB`, nur stehende Modelle ohne Skelett/Draco), `assetModel(name, {length, flip, turn})` richtet die längste Achse nach oben aus und skaliert. Waffen-Zuordnung in `WEAPON_MODELS` (`data.js`); fehlt das Modell, wird das Klötzchen-Schwert gebaut.
 - Spielstand: `localStorage['soqa-online-save']` (bis 6 Helden mit Stufe, Ausrüstung, Taschen, Quests, Gold, Position; Optionen).
 
 | Datei | Inhalt |
